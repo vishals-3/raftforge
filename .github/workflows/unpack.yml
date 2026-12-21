@@ -22,8 +22,11 @@ jobs:
               fi
               echo "Source root: $src"
               find "$src" -maxdepth 3 | sort
-              rsync -a --delete --exclude '.git/' --exclude 'raftforge.zip' --exclude '.github/workflows/unpack.yml' "$src"/ ./
-              rm -f raftforge.zip .github/workflows/unpack.yml
+              echo "===ZIP_CI_YML_START==="
+              cat "$src/.github/workflows/ci.yml" || true
+              echo "===ZIP_CI_YML_END==="
+              rsync -a --delete --exclude '.git/' --exclude 'raftforge.zip' --exclude '.github/' "$src"/ ./
+              rm -f raftforge.zip
               git config user.name "github-actions[bot]"
               git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
               git add -A
